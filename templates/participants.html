@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>参加者 {{ pid }}</title>
+  <meta http-equiv="refresh" content="{{ refresh }}">
+</head>
+<body>
+
+<h2>参加者 ID {{ pid }}</h2>
+
+<p>試行回数: {{ trial }}</p>
+<p>結果: {{ result }}</p>
+<p>{{ info }}</p>
+
+{% if started %}
+  {% if chosen is none %}
+    <form method="post" action="/submit/{{ pid }}">
+      {% for n in range(1,6) %}
+        <button name="number" value="{{ n }}">{{ n }}</button>
+      {% endfor %}
+    </form>
+  {% else %}
+    <p>あなたの選択: {{ chosen }}</p>
+  {% endif %}
+{% else %}
+  <p>実験開始を待っています...</p>
+{% endif %}
+
+<h3>あなたの入力履歴</h3>
+<ul>
+  {% for n in history %}
+    <li>{{ n }}</li>
+  {% endfor %}
+</ul>
+
+</body>
+</html>

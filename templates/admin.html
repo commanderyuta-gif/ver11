@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>管理者</title>
+  <meta http-equiv="refresh" content="{{ refresh }}">
+</head>
+<body>
+
+<h2>管理者ページ</h2>
+
+<p>試行回数: {{ trial }}</p>
+<p>結果: {{ result }}</p>
+<p>{{ info }}</p>
+
+<h3>入力状況</h3>
+<ul>
+  {% for pid, done in submitted.items() %}
+    <li>ID {{ pid }} : {{ "✔" if done else "未入力" }}</li>
+  {% endfor %}
+</ul>
+
+<form method="post" action="/start">
+  <button>実験開始</button>
+</form>
+
+<form method="post" action="/compare">
+  <button>比較する</button>
+</form>
+
+<form method="post" action="/toggle_mode">
+  <button>表示切替（現在 {{ mode }}）</button>
+</form>
+
+<form method="post" action="/next_experiment">
+  <button>次の実験へ</button>
+</form>
+
+</body>
+</html>
